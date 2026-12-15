@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-911-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco9111",
+  "ontologySha256": "9c6e0b7a365ddfa23c390dee0336d8fc923bd84d171e8e7eee3cd829262985d7",
+  "ontologyMetadataSha256": "b9da65c748636b8c643ef8c40c803d525d995e5fc8fc7fb067f6103ef830a4b1",
+  "sdkTreeSha256": "7cf8fa6b1a58ca920aeebc4393269c917834c42f7ad547964b1d2f8040582998",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "be905b2d687f576a569108525799ece87866097d6c8696806b81771163402be4"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "1c343ad51c58bdbec4646d354f08fc5fab1a8647c253a4b1790b4f852ee24f26"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "4aa926e2ca654b8acaf39d01b0ada2358335749876cc1e69be15612fef32c78e"
+    },
+    {
+      "path": "sdk/ontology/actions/approveHighRiskTask.ts",
+      "sha256": "4471a9ef177bfb5c5c0eddf097b64303d689f06d3c5b0d703b1f211402f718ef"
+    },
+    {
+      "path": "sdk/ontology/actions/completeCleaningTask.ts",
+      "sha256": "bf51a21dce077d7797010ef0357d81444341a483a918fcc8635bf51685b6b6e0"
+    },
+    {
+      "path": "sdk/ontology/actions/flagRobotMaintenance.ts",
+      "sha256": "9d94bc94423216f593e98da7d375612d6ac19132c5e54d110f7f10362135e3e8"
+    },
+    {
+      "path": "sdk/ontology/actions/startCleaningSession.ts",
+      "sha256": "0b1bee02c02f9344bd7f8a04fa6309cb1f86ca9f7c8aa1f373a946803eefed94"
+    },
+    {
+      "path": "sdk/ontology/actions/updateGovernorPolicy.ts",
+      "sha256": "100f7255e6e1366c9196f7b4071720979295e9865fdd7fe6dab40b45db294808"
+    },
+    {
+      "path": "sdk/ontology/actions/writeServiceRecord.ts",
+      "sha256": "35b844384ef99a91f34c6b17c9daa441b54b48c1e80b4e5201513adaf421e69e"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "311de560af28bb17e3d34ae11d27f5a38e0c67cbb56b25dcf07c3ae214dacab4"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "ae2bb3021ec1bb241686981318f47ad0735478ae71ef99ff62c9df71deb71463"
+    },
+    {
+      "path": "sdk/ontology/objects/CleaningSession.ts",
+      "sha256": "a3112fd813df53ae93a4703852dc9d2b7eaab06028f178ba37212072690a9585"
+    },
+    {
+      "path": "sdk/ontology/objects/CleaningTask.ts",
+      "sha256": "8e404f1130acd57f9289c9c00bfe4aea2548763c69497ec61d1bbd8b5b90fe7a"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorPolicy.ts",
+      "sha256": "fb08a29d8f905a65f664755ce454bd91418f89cf493ebb2ee1f94b2dc6b760b6"
+    },
+    {
+      "path": "sdk/ontology/objects/PracticeProfile.ts",
+      "sha256": "ab289dd2bfda860644cd34f7d4364165d632c15757ca6414bb8a5b481872debc"
+    },
+    {
+      "path": "sdk/ontology/objects/RobotActor.ts",
+      "sha256": "9f283be063762fe2b5c7e624d0162c242fe1cf9ba0ca3a71a3953735b6f89f1c"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceRecord.ts",
+      "sha256": "50b2c4175e328de5813025ed96fb510d4a78dd895b90597541020b93dace57bf"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-9111
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.domesticcleaningpractice.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-9111")
+  (:iri-base "https://itonami.cloud/ns/domestic-cleaning-practice#")
+
+  (class :domestic-cleaning-practice/CleaningSession
+    (:extends [:kotoba/Resource])
+    (:implements [:domestic-cleaning-practice/DomainGovernedArtifact])
+    (:primary-key :domestic-cleaning-practice/sessionId)
+    (:required [:domestic-cleaning-practice/sessionId :domestic-cleaning-practice/startedAt :domestic-cleaning-practice/endedAt :domestic-cleaning-practice/status :domestic-cleaning-practice/areaSquareMeters :domestic-cleaning-practice/robotId])
+    (:invariant "For every CleaningTask with riskLevel in {high, safety-critical}, there must exist at least one linked GovernorPolicy with gateLevel 'requir")
+    (:meaning "Enforces that no high or safety-critical task executes without a recorded human sign-off."))
+
+  (class :domestic-cleaning-practice/CleaningTask
+    (:extends [:kotoba/Resource])
+    (:implements [:domestic-cleaning-practice/DomainGovernedArtifact])
+    (:primary-key :domestic-cleaning-practice/taskId)
+    (:required [:domestic-cleaning-practice/taskId :domestic-cleaning-practice/taskType :domestic-cleaning-practice/riskLevel :domestic-cleaning-practice/requiresSignOff :domestic-cleaning-practice/completedAt :domestic-cleaning-practice/sessionId])
+    (:invariant "A CleaningSession with status 'completed' must not have any property mutations after the endedAt timestamp.")
+    (:meaning "Guarantees that once a CleaningSession is marked completed, its properties cannot be modified."))
+
+  (class :domestic-cleaning-practice/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:domestic-cleaning-practice/DomainGovernedArtifact])
+    (:primary-key :domestic-cleaning-practice/policyId)
+    (:required [:domestic-cleaning-practice/policyId :domestic-cleaning-practice/policyName :domestic-cleaning-practice/gateLevel :domestic-cleaning-practice/appliesToRisk :domestic-cleaning-practice/isActive :domestic-cleaning-practice/taskId])
+    (:invariant "A CleaningSession can only be created with status 'active' if the linked RobotActor has isOperational equal to true.")
+    (:meaning "Prevents session dispatch to a non-operational robot."))
+
+  (class :domestic-cleaning-practice/ServiceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:domestic-cleaning-practice/DomainGovernedArtifact])
+    (:primary-key :domestic-cleaning-practice/recordId)
+    (:required [:domestic-cleaning-practice/recordId :domestic-cleaning-practice/sessionId :domestic-cleaning-practice/totalDurationMinutes :domestic-cleaning-practice/signedOffBy :domestic-cleaning-practice/recordedAt])
+    (:invariant "A ServiceRecord, once written, must never be deleted or have its recordedAt timestamp altered.")
+    (:meaning "Ensures the audit ledger is append-only and tamper-evident."))
+
+  (class :domestic-cleaning-practice/RobotActor
+    (:extends [:kotoba/Resource])
+    (:implements [:domestic-cleaning-practice/DomainGovernedArtifact])
+    (:primary-key :domestic-cleaning-practice/actorId)
+    (:required [:domestic-cleaning-practice/actorId :domestic-cleaning-practice/model :domestic-cleaning-practice/batteryLevel :domestic-cleaning-practice/lastMaintenanceAt :domestic-cleaning-practice/isOperational :domestic-cleaning-practice/sessionId :domestic-cleaning-practice/practiceId])
+    (:invariant "A GovernorPolicy with appliesToRisk 'safety-critical' must only gate CleaningTasks whose riskLevel is 'safety-critical'.")
+    (:meaning "Validates that governor policies apply only to tasks matching their declared risk level."))
+
+  (class :domestic-cleaning-practice/PracticeProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:domestic-cleaning-practice/DomainGovernedArtifact])
+    (:primary-key :domestic-cleaning-practice/practiceId)
+    (:required [:domestic-cleaning-practice/practiceId :domestic-cleaning-practice/practiceName :domestic-cleaning-practice/iscoCode :domestic-cleaning-practice/licenseType :domestic-cleaning-practice/foundedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The independent domestic cleaning practice entity that owns the service, records, and governance configuration."))
+
+  (relation :domestic-cleaning-practice/sessionContainsTask
+    (:from :domestic-cleaning-practice/CleaningSession)
+    (:to :domestic-cleaning-practice/CleaningTask)
+    (:foreign-key :domestic-cleaning-practice/sessionId))
+
+  (relation :domestic-cleaning-practice/taskGatedByPolicy
+    (:from :domestic-cleaning-practice/CleaningTask)
+    (:to :domestic-cleaning-practice/GovernorPolicy)
+    (:foreign-key :domestic-cleaning-practice/taskId))
+
+  (relation :domestic-cleaning-practice/sessionExecutedByRobot
+    (:from :domestic-cleaning-practice/CleaningSession)
+    (:to :domestic-cleaning-practice/RobotActor)
+    (:foreign-key :domestic-cleaning-practice/sessionId))
+
+  (relation :domestic-cleaning-practice/sessionDocumentedByRecord
+    (:from :domestic-cleaning-practice/CleaningSession)
+    (:to :domestic-cleaning-practice/ServiceRecord)
+    (:foreign-key :domestic-cleaning-practice/sessionId))
+
+  (relation :domestic-cleaning-practice/practiceOwnsRobot
+    (:from :domestic-cleaning-practice/PracticeProfile)
+    (:to :domestic-cleaning-practice/RobotActor)
+    (:foreign-key :domestic-cleaning-practice/practiceId))
+
+  (action :domestic-cleaning-practice/start-cleaning-session
+    (:target :domestic-cleaning-practice/CleaningSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new cleaning session, assigning a robot actor and verifying governor policy compliance before dispatch."))
+
+  (action :domestic-cleaning-practice/approve-high-risk-task
+    (:target :domestic-cleaning-practice/CleaningTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records human sign-off for a high or safety-critical task requiring governor approval before robot execution."))
+
+  (action :domestic-cleaning-practice/complete-cleaning-task
+    (:target :domestic-cleaning-practice/CleaningTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a task as completed with a timestamp, updating the parent session's progress."))
+
+  (action :domestic-cleaning-practice/write-service-record
+    (:target :domestic-cleaning-practice/ServiceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit entry to the practice's service ledger upon session completion."))
+
+  (action :domestic-cleaning-practice/update-governor-policy
+    (:target :domestic-cleaning-practice/GovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Modifies a governor policy's gate level or activation status, affecting future task gating decisions."))
+
+  (action :domestic-cleaning-practice/flag-robot-maintenance
+    (:target :domestic-cleaning-practice/RobotActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a maintenance event for the robot actor, updating the last-maintenance timestamp and operational status."))
+
+)
