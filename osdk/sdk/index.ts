@@ -1,23 +1,16 @@
-export {
-  approveHighRiskTask,
-  completeCleaningTask,
-  flagRobotMaintenance,
-  startCleaningSession,
-  updateGovernorPolicy,
-  writeServiceRecord,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CleaningSession,
-  CleaningTask,
-  GovernorPolicy,
-  PracticeProfile,
-  RobotActor,
-  ServiceRecord,
+  RepositoryAnchor,
+  Isco9111ConceptNode,
+  Isco9111CrosswalkEdge,
+  Isco9111Receipt,
+  Isco9111SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
