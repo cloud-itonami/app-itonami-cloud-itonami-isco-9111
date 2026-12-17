@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CleaningSession } from './CleaningSession.js';
+import type { Isco9111ConceptNode } from './Isco9111ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,31 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ServiceRecord {
+export namespace Isco9111CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'recordedAt'
-    | 'recordId'
-    | 'sessionId'
-    | 'signedOffBy'
-    | 'totalDurationMinutes'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly documentedSession: $SingleLinkAccessor<CleaningSession>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco9111ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -61,33 +82,33 @@ export namespace ServiceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'MappingRelation'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recordId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SignedOffBy'
+     *   display name: 'TargetConceptCode'
      */
-    readonly signedOffBy: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalDurationMinutes'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly totalDurationMinutes: $PropType['integer'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,35 +124,35 @@ export namespace ServiceRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ServiceRecord, ServiceRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9111CrosswalkEdge, Isco9111CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceRecord.Props = keyof ServiceRecord.Props,
-  > = $Osdk.Instance<ServiceRecord, OPTIONS, K>;
+    K extends keyof Isco9111CrosswalkEdge.Props = keyof Isco9111CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco9111CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceRecord.Props = keyof ServiceRecord.Props,
+    K extends keyof Isco9111CrosswalkEdge.Props = keyof Isco9111CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ServiceRecord extends $ObjectTypeDefinition {
+export interface Isco9111CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ServiceRecord';
-  primaryKeyApiName: 'recordId';
+  apiName: 'Isco9111CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ServiceRecord.ObjectSet;
-    props: ServiceRecord.Props;
-    linksType: ServiceRecord.Links;
-    strictProps: ServiceRecord.StrictProps;
-    requiredProps: 'recordId';
-    apiName: 'ServiceRecord';
-    description: "An immutable audit entry recording a completed cleaning session for the practice's own ledger.";
-    displayName: 'Service Record';
+    objectSet: Isco9111CrosswalkEdge.ObjectSet;
+    props: Isco9111CrosswalkEdge.Props;
+    linksType: Isco9111CrosswalkEdge.Links;
+    strictProps: Isco9111CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco9111CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-9111 concepts to external registries.';
+    displayName: 'ISCO-9111 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +160,42 @@ export interface ServiceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      documentedSession: $ObjectMetadata.Link<CleaningSession, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco9111ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'recordId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,33 +217,33 @@ export interface ServiceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'MappingRelation'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordId'
+       *   display name: 'OntologyVerificationState'
        */
-      recordId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SignedOffBy'
+       *   display name: 'TargetConceptCode'
        */
-      signedOffBy: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalDurationMinutes'
+       *   display name: 'TargetSchemeCode'
        */
-      totalDurationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,21 +257,21 @@ export interface ServiceRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ServiceRecord';
+    rid: 'ri.Isco9111CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'recordId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ServiceRecord = {
+export const Isco9111CrosswalkEdge = {
   type: 'object',
-  apiName: 'ServiceRecord',
+  apiName: 'Isco9111CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'recordId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ServiceRecord',
+    rid: 'ri.Isco9111CrosswalkEdge',
   },
-} satisfies ServiceRecord & { internalDoNotUseMetadata: { rid: string } } as ServiceRecord;
+} satisfies Isco9111CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco9111CrosswalkEdge;

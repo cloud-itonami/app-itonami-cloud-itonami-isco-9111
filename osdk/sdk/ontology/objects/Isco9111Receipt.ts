@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CleaningSession } from './CleaningSession.js';
-import type { PracticeProfile } from './PracticeProfile.js';
+import type { Isco9111SchemeEntry } from './Isco9111SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RobotActor {
+export namespace Isco9111Receipt {
   export type PropertyKeys =
-    | 'actorId'
-    | 'batteryLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastMaintenanceAt'
-    | 'model'
-    | 'practiceId'
-    | 'sessionId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly executingRobot: $SingleLinkAccessor<CleaningSession>;
-    readonly owningPractice: $SingleLinkAccessor<PracticeProfile>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco9111SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'BatteryLevel'
-     */
-    readonly batteryLevel: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,33 +70,39 @@ export namespace RobotActor {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenanceAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastMaintenanceAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Model'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly model: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PracticeId'
+     *   display name: 'RootCid'
      */
-    readonly practiceId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace RobotActor {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RobotActor, RobotActor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9111Receipt, Isco9111Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RobotActor.Props = keyof RobotActor.Props,
-  > = $Osdk.Instance<RobotActor, OPTIONS, K>;
+    K extends keyof Isco9111Receipt.Props = keyof Isco9111Receipt.Props,
+  > = $Osdk.Instance<Isco9111Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RobotActor.Props = keyof RobotActor.Props,
+    K extends keyof Isco9111Receipt.Props = keyof Isco9111Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RobotActor extends $ObjectTypeDefinition {
+export interface Isco9111Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RobotActor';
-  primaryKeyApiName: 'actorId';
+  apiName: 'Isco9111Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RobotActor.ObjectSet;
-    props: RobotActor.Props;
-    linksType: RobotActor.Links;
-    strictProps: RobotActor.StrictProps;
-    requiredProps: 'actorId';
-    apiName: 'RobotActor';
-    description: 'The cleaning-assist robot entity that proposes and executes physical cleaning actions under governor gating.';
-    displayName: 'Robot Actor';
+    objectSet: Isco9111Receipt.ObjectSet;
+    props: Isco9111Receipt.Props;
+    linksType: Isco9111Receipt.Links;
+    strictProps: Isco9111Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco9111Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-9111.';
+    displayName: 'ISCO-9111 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,24 @@ export interface RobotActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      executingRobot: $ObjectMetadata.Link<CleaningSession, false>;
-      owningPractice: $ObjectMetadata.Link<PracticeProfile, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco9111SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'actorId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorId'
+       *   display name: 'CanonicalTargetId'
        */
-      actorId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'BatteryLevel'
-       */
-      batteryLevel: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +205,39 @@ export interface RobotActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'OntologyVerificationState'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenanceAt'
+       *   display name: 'ReceiptId'
        */
-      lastMaintenanceAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Model'
+       *   display name: 'RepositoryAnchorId'
        */
-      model: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PracticeId'
+       *   display name: 'RootCid'
        */
-      practiceId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'SchemeEntryId'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface RobotActor extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RobotActor';
+    rid: 'ri.Isco9111Receipt';
     status: 'ACTIVE';
-    titleProperty: 'actorId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RobotActor = {
+export const Isco9111Receipt = {
   type: 'object',
-  apiName: 'RobotActor',
+  apiName: 'Isco9111Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'actorId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RobotActor',
+    rid: 'ri.Isco9111Receipt',
   },
-} satisfies RobotActor & { internalDoNotUseMetadata: { rid: string } } as RobotActor;
+} satisfies Isco9111Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco9111Receipt;

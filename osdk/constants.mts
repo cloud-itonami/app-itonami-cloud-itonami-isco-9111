@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-9111" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-911-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.domesticcleaningpractice" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco9111" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco9111" as const;
-export const ONTOLOGY_DISPLAY_NAME = "ISCO-9111 Domestic Cleaning Practice Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for an independent domestic cleaning practice where a cleaning-assist robot performs vacuuming and surface-cleaning tasks under a governor-gated actor, maintaining its own service an" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/domestic-cleaning-practice-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-9111 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-9111: cloud-itonami-isco-9111" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco9111ToRepositoryAnchor",
+    "fromObject": "Isco9111SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco9111ToCanonicalParent",
+    "fromObject": "Isco9111SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-9111-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "CleaningSession": "sessionId",
-  "CleaningTask": "taskId",
-  "GovernorPolicy": "policyId",
-  "ServiceRecord": "recordId",
-  "RobotActor": "actorId",
-  "PracticeProfile": "practiceId"
+  "Isco9111SchemeEntry": "schemeEntryId",
+  "Isco9111ConceptNode": "conceptNodeId",
+  "Isco9111CrosswalkEdge": "crosswalkEdgeId",
+  "Isco9111Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "start-cleaning-session": {
-    "objectType": "CleaningSession",
-    "primaryKey": "sessionId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco9111SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "approve-high-risk-task": {
-    "objectType": "CleaningTask",
-    "primaryKey": "taskId"
+  "register-concept-node": {
+    "objectType": "Isco9111ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "complete-cleaning-task": {
-    "objectType": "CleaningTask",
-    "primaryKey": "taskId"
-  },
-  "write-service-record": {
-    "objectType": "ServiceRecord",
-    "primaryKey": "recordId"
-  },
-  "update-governor-policy": {
-    "objectType": "GovernorPolicy",
-    "primaryKey": "policyId"
-  },
-  "flag-robot-maintenance": {
-    "objectType": "RobotActor",
-    "primaryKey": "actorId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco9111CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
